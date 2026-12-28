@@ -12,8 +12,7 @@
 // NOT do is set overflow:hidden on the page — on a landscape phone or a 500px-tall window that
 // would cut the legal links off the bottom with no way to reach them. Below the point where the
 // content physically cannot fit, it scrolls. "No scrollbar" is the goal; "unreachable content"
-// is not an acceptable way to get there. The one element that IS clipped on purpose is the
-// device, and it carries its own fade so the crop reads as a decision.
+// is not an acceptable way to get there.
 //
 // Type is sized off min(vw, vh), not vw alone: a 1280x720 laptop has plenty of width and very
 // little height, and headline sizes chosen on width alone are exactly what pushes the button
@@ -46,15 +45,7 @@
 // den ersten zwei Absaetzen der Store-Beschreibung als Text und drei rohen <ul>-Punkten
 // darunter. Das las sich als eingefuegtes Listing, nicht als Seite. Vier Aenderungen:
 //
-//   · Das Geraet, und zwar gross. Der Routinen-Schirm in der @sneas/telephone-Huelle — genau
-//     der Huelle, aus der `Projects/Basalt/Content/asc/render-asc.js` die Store-Screenshots
-//     rendert, der Besucher sieht hier also dasselbe Bild wie zwei Taps spaeter im Store.
-//     Erzeugt mit `phone-asset.js` aus demselben Ordner, Quelle
-//     `iphone-6.9--en-US--01-routines.html`. Es ist absichtlich groesser als der Platz, den es
-//     hat, und laeuft unten aus dem Bild: ein Geraet, das vollstaendig in eine Spalte passt,
-//     sieht aus wie ein Icon, eines das anschneidet wie ein Produkt. Der dunkle Schirm gegen
-//     den hellen Grund ist ausserdem der einzige starke Kontrast, den eine Palette ohne
-//     Akzentfarbe hergibt.
+//   · Das Geraet. Seit 2026-12-28 ersetzt durch den Turm aus dem App-Icon (Alain).
 //   · Der Grund. Die Wortwand ist raus, siehe shader-ground.tsx.
 //   · Die Copy neu geschrieben statt aus dem Listing kopiert, und kuerzer, damit das Geraet
 //     den Platz bekommt.
@@ -80,6 +71,8 @@ const fadeUp = {
   }),
 };
 
+const APPLE_MARK =
+  "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701";
 const PRIVACY_URL = "https://getklar.org/basalt/privacy";
 const TERMS_URL = "https://getklar.org/basalt/terms";
 const CONTACT = "support@getklar.org";
@@ -123,12 +116,10 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* ── Der Schirm. Auf dem Telefon eine Spalte, ab lg Text links und Geraet rechts. */}
-          <div className="flex flex-1 flex-col lg:flex-row lg:items-stretch lg:gap-10 xl:gap-14">
-            {/* ── Text. flex-none auf dem Telefon: die Spalte bekommt ihre natuerliche Hoehe,
-                 und was uebrig bleibt, geht an das Geraet darunter. Waeren beide flex-1,
-                 teilten sie sich den Platz haelftig und der Knopf rutschte nach oben weg. */}
-            <div className="flex flex-none flex-col items-center justify-center py-4 text-center sm:py-7 lg:flex-1 lg:items-start lg:py-0 lg:text-left">
+          {/* ── The screen. One column on the phone: words, tower, both stores. From lg the
+               tower takes the right half and spans the two rows on the left. */}
+          <div className="flex flex-1 flex-col items-center lg:grid lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-10">
+            <div className="flex flex-none flex-col items-center pt-5 text-center sm:pt-7 lg:col-start-1 lg:row-start-2 lg:items-start lg:justify-self-start lg:pt-0 lg:text-left">
               <motion.h1
                 initial="hidden"
                 animate="visible"
@@ -144,82 +135,57 @@ export default function Home() {
                 animate="visible"
                 custom={2}
                 variants={fadeUp}
-                className="mt-4 max-w-[40ch] text-balance text-[clamp(15px,min(4.2vw,2.1vh),18px)] font-medium leading-[1.55] text-[var(--mute)] sm:mt-5"
+                className="mt-3 max-w-[40ch] text-balance text-[clamp(15px,min(4.2vw,2.1vh),18px)] font-medium leading-[1.5] text-[var(--mute)] sm:mt-5"
               >
                 set what you want to hold, how many times a week, and where it
                 counts. then tick it off from the home screen.
               </motion.p>
+            </div>
 
-              <motion.div
-                initial="hidden"
-                animate="visible"
-                custom={3}
-                variants={fadeUp}
-                className="mt-5 flex flex-col items-center gap-2.5 sm:mt-8 lg:items-start"
-              >
-                <a
-                  href={APP_STORE_URL}
-                  // 52px on phones: clears Apple's 44pt minimum with room, and the thumb reaches
-                  // for this one control on a page that has nothing else to tap.
-                  className="not-android group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-8 text-[16px] font-bold text-[var(--paper)] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:h-12 sm:px-7 sm:text-[15px]"
-                >
-                  download on the App&nbsp;Store
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 16 16"
-                    className="size-[15px] fill-none stroke-current transition-transform duration-200 group-hover:translate-x-0.5"
-                  >
-                    <path
-                      d="M3 8h10M9 4l4 4-4 4"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-                <a
-                  href={PLAY_STORE_URL}
-                  className="only-android group h-13 items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-8 text-[16px] font-bold text-[var(--paper)] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:h-12 sm:px-7 sm:text-[15px]"
-                >
-                  get it on Google&nbsp;Play
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 16 16"
-                    className="size-[15px] fill-none stroke-current transition-transform duration-200 group-hover:translate-x-0.5"
-                  >
-                    <path
-                      d="M3 8h10M9 4l4 4-4 4"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-                <a
-                  href={PLAY_STORE_URL}
-                  className="only-desktop text-[14px] font-bold text-[var(--ink)] underline"
-                >
-                  or get it on Google&nbsp;Play
-                </a>
-                {/* Eine Zeile, nicht zwei: auf 393px kostet die zweite 20px, die das
-                    Geraet besser gebrauchen kann. Die Systemvoraussetzung steht dafuer
-                    unten in der Fusszeile. */}
-                <span className="text-[13px] font-medium leading-[1.5] text-[var(--mute)] sm:text-[13.5px]">
-                  free. the app shutting is the paid upgrade.
-                </span>
-              </motion.div>
+            {/* ── The tower, the same stones as the app icon. It takes whatever height the
+                 words and the buttons leave over, and is never cropped. */}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              custom={2.5}
+              variants={fadeUp}
+              className="relative my-2 min-h-[170px] w-full flex-1 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:my-0 lg:h-full lg:max-h-[640px] lg:self-center"
+            >
+              <Image
+                src="/basalt/tower.png"
+                alt="Six polished black stones stacked into a tower"
+                fill
+                priority
+                sizes="(min-width: 1024px) 600px, 96vw"
+                className="object-contain"
+              />
+            </motion.div>
 
-              {/* ── Die Vertrauenszeile. Sie ersetzt die drei Aufzaehlungspunkte: was die App
-                   NICHT tut, ist bei diesem Produkt das Verkaufsargument, und vier kurze
-                   Absagen tragen das besser als drei Saetze mit Punkten davor — und kosten ein
-                   Viertel der Hoehe, die jetzt das Geraet bekommt. */}
-              <motion.ul
-                initial="hidden"
-                animate="visible"
-                custom={4}
-                variants={fadeUp}
-                className="mt-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--faint)] sm:mt-8 sm:text-[12px] sm:tracking-[0.14em] lg:justify-start"
-              >
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              custom={3}
+              variants={fadeUp}
+              className="flex w-full flex-none flex-col items-center gap-2.5 lg:col-start-1 lg:row-start-3 lg:mt-8 lg:items-start"
+            >
+              <div className="flex w-full max-w-[420px] gap-2.5">
+                <StoreButton href={APP_STORE_URL} label="App Store">
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-[22px] fill-current">
+                    <path d={APPLE_MARK} />
+                  </svg>
+                </StoreButton>
+                <StoreButton href={PLAY_STORE_URL} label="Google Play">
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-[19px] fill-current">
+                    <path d="M5 2.6v18.8c0 .8.9 1.3 1.6.9l15.2-9.4c.7-.4.7-1.4 0-1.8L6.6 1.7C5.9 1.3 5 1.8 5 2.6Z" />
+                  </svg>
+                </StoreButton>
+              </div>
+              <span className="text-[13px] font-medium leading-[1.5] text-[var(--mute)] sm:text-[13.5px]">
+                free. the app shutting is the paid upgrade.
+              </span>
+
+              {/* What the app does NOT do is the argument for this product. */}
+              <ul className="mt-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--faint)] sm:mt-3 sm:text-[12px] sm:tracking-[0.14em] lg:justify-start">
                 {QUIET.map((q, i) => (
                   <li key={q} className="flex items-center gap-2.5">
                     {i > 0 && (
@@ -230,35 +196,7 @@ export default function Home() {
                     {q}
                   </li>
                 ))}
-              </motion.ul>
-            </div>
-
-            {/* ── Das Geraet.
-                 Absichtlich groesser als seine Spalte: ab lg ist das Bild 124 % der
-                 Spaltenbreite und damit hoeher als die Zeile, also laeuft es unten aus dem
-                 Bild. Auf dem Telefon nimmt es den Platz, der nach der Textspalte uebrig
-                 bleibt. In beiden Faellen loest es sich unten auf, statt hart abgeschnitten zu
-                 werden — eine harte Kante mitten durch ein Telefon liest sich als Fehler, ein
-                 Verlauf als Absicht.
-                 ⚠️ min-h auf dem Telefon, damit es bei wenig Platz klein wird statt zu
-                 verschwinden; bleibt gar nichts uebrig (Landschaft, 500px hohes Fenster),
-                 scrollt die Seite die letzten Pixel, wie oben beschrieben. */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              custom={2.5}
-              variants={fadeUp}
-              className="relative min-h-[140px] flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] lg:min-h-0 lg:w-[46%] lg:max-w-[580px] lg:flex-none lg:[mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]"
-            >
-              <Image
-                src="/basalt/phone-routines.png"
-                alt="Basalt on an iPhone: five routines, each with its week and a tick"
-                width={980}
-                height={1764}
-                priority
-                sizes="(min-width: 1024px) 720px, 96vw"
-                className="absolute left-1/2 top-0 w-[96%] max-w-[440px] -translate-x-1/2 lg:w-[124%] lg:max-w-none"
-              />
+              </ul>
             </motion.div>
           </div>
 
@@ -301,5 +239,25 @@ export default function Home() {
         </div>
       </main>
     </>
+  );
+}
+
+function StoreButton({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      className="inline-flex h-14 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--ink)] px-3 text-[16px] font-bold text-[var(--paper)] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+    >
+      {children}
+      {label}
+    </a>
   );
 }
