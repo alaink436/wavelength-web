@@ -72,36 +72,29 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Der Schleier ueber dem Shader — siehe shader-ground.tsx.
-   Deckendes --paper dort, wo Text steht, offen dort, wo das Telefon steht. Auf dem Telefon
-   laeuft der Verlauf von oben nach unten, weil die Spalte dort ueber dem Bild steht und nicht
-   daneben; ab lg kippt er in die Diagonale.
-
-   ⚠️ Die Farbstopps stehen in rgb(255 255 255 / a) und nicht in `transparent`. Safari
-   interpoliert `transparent` ueber rgba(0,0,0,0) und legt damit einen grauen Saum in die
-   Mitte jedes Verlaufs, der auf weissem Grund sofort auffaellt. */
-.ground-scrim {
-  position: absolute;
-  inset: 0;
+/* The landing page. The scrim keeps white words readable: over the bright clouds at the bottom
+   on a phone, and into the black column on the left from lg. */
+html:has(.landing) { background: #000; color-scheme: dark; }
+.landing-scrim {
   background: linear-gradient(
     to bottom,
-    rgb(255 255 255 / 0.94) 0%,
-    rgb(255 255 255 / 0.9) 34%,
-    rgb(255 255 255 / 0.66) 68%,
-    rgb(255 255 255 / 0.34) 100%
+    rgb(0 0 0 / 0.35) 0%,
+    rgb(0 0 0 / 0) 30%,
+    rgb(0 0 0 / 0) 80%,
+    rgb(0 0 0 / 0.72) 90%,
+    rgb(0 0 0 / 0.85) 100%
   );
 }
-
 @media (min-width: 1024px) {
-  .ground-scrim {
-    background: linear-gradient(
-      104deg,
-      rgb(255 255 255 / 0.97) 0%,
-      rgb(255 255 255 / 0.93) 38%,
-      rgb(255 255 255 / 0.6) 70%,
-      rgb(255 255 255 / 0.22) 100%
-    );
+  .landing-scrim {
+    background: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0) 45%);
   }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
 }
 
 /* Text selection and scrollbar. The Wavelength utility classes that used to
