@@ -64,7 +64,10 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/visitor";
+
 import { ShaderGround } from "./shader-ground";
+import { StoreGate } from "./StoreGate";
 
 const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
@@ -77,8 +80,6 @@ const fadeUp = {
   }),
 };
 
-// Apple resolves by id, so a rename cannot make this link go stale.
-const APP_STORE_URL = "https://apps.apple.com/app/id6762440839";
 const PRIVACY_URL = "https://getklar.org/basalt/privacy";
 const TERMS_URL = "https://getklar.org/basalt/terms";
 const CONTACT = "support@getklar.org";
@@ -92,6 +93,7 @@ const QUIET = ["no feed", "no points", "nothing to scroll"];
 export default function Home() {
   return (
     <>
+      <StoreGate />
       <ShaderGround />
       <main className="relative z-10 flex min-h-[100dvh] flex-col px-5 py-6 text-[var(--ink)] sm:px-8 sm:py-8">
         <div className="mx-auto flex w-full max-w-[720px] flex-1 flex-col lg:max-w-[1180px]">
@@ -104,7 +106,7 @@ export default function Home() {
             className="flex items-center justify-center gap-3.5 lg:justify-start"
           >
             <Image
-              src="/basalt/icon.png"
+              src="/basalt/icon-v2.png"
               alt="Basalt app icon"
               width={48}
               height={48}
@@ -116,7 +118,7 @@ export default function Home() {
                 basalt
               </div>
               <div className="text-[12.5px] font-medium text-[var(--mute)] sm:text-[13px]">
-                habit tracker in a widget · iPhone
+                habit tracker in a widget · iPhone & Android
               </div>
             </div>
           </motion.div>
@@ -159,7 +161,7 @@ export default function Home() {
                   href={APP_STORE_URL}
                   // 52px on phones: clears Apple's 44pt minimum with room, and the thumb reaches
                   // for this one control on a page that has nothing else to tap.
-                  className="group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-8 text-[16px] font-bold text-[var(--paper)] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:h-12 sm:px-7 sm:text-[15px]"
+                  className="not-android group inline-flex h-13 items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-8 text-[16px] font-bold text-[var(--paper)] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:h-12 sm:px-7 sm:text-[15px]"
                 >
                   download on the App&nbsp;Store
                   <svg
@@ -174,6 +176,30 @@ export default function Home() {
                       strokeLinejoin="round"
                     />
                   </svg>
+                </a>
+                <a
+                  href={PLAY_STORE_URL}
+                  className="only-android group h-13 items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-8 text-[16px] font-bold text-[var(--paper)] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 sm:h-12 sm:px-7 sm:text-[15px]"
+                >
+                  get it on Google&nbsp;Play
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 16 16"
+                    className="size-[15px] fill-none stroke-current transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href={PLAY_STORE_URL}
+                  className="only-desktop text-[14px] font-bold text-[var(--ink)] underline"
+                >
+                  or get it on Google&nbsp;Play
                 </a>
                 {/* Eine Zeile, nicht zwei: auf 393px kostet die zweite 20px, die das
                     Geraet besser gebrauchen kann. Die Systemvoraussetzung steht dafuer
@@ -264,7 +290,7 @@ export default function Home() {
               ·
             </span>
             <span aria-hidden>·</span>
-            <span>iPhone, iOS&nbsp;16.4 or later</span>
+            <span>iPhone &amp; Android</span>
             {/* Der Punkt faellt auf dem Telefon weg, weil die Zeile genau hier umbricht und
                 ein fuehrender Trenner am Zeilenanfang wie ein Tippfehler aussieht. */}
             <span aria-hidden className="hidden sm:inline">
